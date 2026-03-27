@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Spline Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer utilities {
+  .bead-texture {
+    background-image: radial-gradient(circle at 2px 2px, #abadaf 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .wooden-texture {
+    background-color: #f5f7f9;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDrJRZlfd7Elo6YF0FsaKoNX9Ows6nJM8DjOzjOjkt7QVQs2hUgwgabVQFN22lEca08ZHp4KTZ__Azl5Av1aB3IZncjIaEjTZC-LXhMBYqAjUkvObbAnjmLuGPhdpUK138Oy5Qg0j42P007p2jDpnG7xJ49EGNHOUHjp237oV78JgzUb2ygthgJsc6UJGgdm-_kVn-ybkM4nfbvYo-_q5nnTp754eiSvkas-vpqcdvMSqJQT7tATSUrAUddLOH6PsGGFxg6bsk9k1uM);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
