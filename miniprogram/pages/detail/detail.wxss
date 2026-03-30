@@ -1,0 +1,150 @@
+.page {
+  padding: 24rpx 32rpx 48rpx;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.nav {
+  margin-bottom: 24rpx;
+}
+
+.nav-back {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c2f31;
+}
+
+.showcase {
+  background: #eef1f3;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.hero {
+  width: 100%;
+  height: 560rpx;
+  border-radius: 16rpx;
+  background: #fff;
+}
+
+.block {
+  margin-bottom: 32rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #006761;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 900;
+  margin-top: 12rpx;
+  line-height: 1.3;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.author-av {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #d9dde0;
+}
+
+.author-name {
+  font-size: 28rpx;
+  color: #595c5e;
+}
+
+.desc {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 30rpx;
+  color: #595c5e;
+  line-height: 1.6;
+}
+
+.materials {
+  background: #eef1f3;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.mat-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.mat-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.mat-sub {
+  font-size: 26rpx;
+  color: #595c5e;
+}
+
+.mat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.mat-item {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-sizing: border-box;
+}
+
+.mat-dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mat-name {
+  display: block;
+  font-size: 20rpx;
+  color: #595c5e;
+  font-weight: bold;
+}
+
+.mat-count {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.footer-btns {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+.btn-outline {
+  flex: 1;
+  border: 2rpx solid #a8275a !important;
+  color: #a8275a !important;
+  background: #fff !important;
+}
+
+.btn-main {
+  flex: 1;
+  background: #a8275a !important;
+  color: #fff !important;
+}

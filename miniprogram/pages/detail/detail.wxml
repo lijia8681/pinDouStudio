@@ -1,0 +1,41 @@
+<view class="page" wx:if="{{artwork}}">
+  <view class="nav">
+    <text class="nav-back" bindtap="goBack">‹ 返回</text>
+  </view>
+
+  <view class="showcase">
+    <image class="hero" src="{{artwork.imageUrl}}" mode="aspectFit" />
+  </view>
+
+  <view class="block">
+    <text class="tag">精选原创设计</text>
+    <text class="title">{{artwork.title}} · {{artwork.size}}</text>
+    <view class="author" wx:if="{{artwork.artistAvatar}}">
+      <image class="author-av" src="{{artwork.artistAvatar}}" mode="aspectFill" />
+      <text class="author-name">设计者: {{artwork.artist}}</text>
+    </view>
+    <text class="author-name" wx:else>设计者: {{artwork.artist}}</text>
+    <text class="desc">{{artwork.description}}</text>
+  </view>
+
+  <view class="materials" wx:if="{{artwork.materials.length}}">
+    <view class="mat-head">
+      <text class="mat-title">材料统计</text>
+      <text class="mat-sub">共 {{artwork.beadCount}} 颗</text>
+    </view>
+    <view class="mat-grid">
+      <view class="mat-item" wx:for="{{artwork.materials}}" wx:key="id">
+        <view class="mat-dot" style="background-color: {{item.hex}}"></view>
+        <view>
+          <text class="mat-name">{{item.name}}</text>
+          <text class="mat-count">{{item.count}} 颗</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-btns">
+    <button size="mini" class="btn-outline">分享</button>
+    <button size="mini" class="btn-main">喜欢</button>
+  </view>
+</view>

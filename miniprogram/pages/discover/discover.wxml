@@ -1,0 +1,61 @@
+<scroll-view class="page pd-safe-bottom" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="search-wrap">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="搜索作品或创作者..." disabled />
+  </view>
+
+  <view class="banner">
+    <view class="banner-tag">每周挑战</view>
+    <view class="banner-title">像素宠物派对 🐾</view>
+    <view class="banner-desc">创作一个拼豆宠物，赢取高级图纸包！</view>
+    <button class="banner-btn" size="mini">立即参加</button>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">分类浏览</text>
+    <text class="section-more">查看全部</text>
+  </view>
+  <scroll-view class="cat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cat-row">
+      <view class="cat-item" wx:for="{{categories}}" wx:key="label">
+        <view class="cat-icon" style="background: {{item.color}}"></view>
+        <text class="cat-label">{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section-head mt">
+    <text class="section-title">热门作品</text>
+  </view>
+
+  <view class="card-large" data-id="{{featured.id}}" bindtap="openDetail">
+    <image class="card-large-img" src="{{featured.imageUrl}}" mode="aspectFill" />
+    <view class="card-large-like">♥ {{featured.likes}}</view>
+    <view class="card-large-foot">
+      <view>
+        <text class="card-title">{{featured.title}}</text>
+        <text class="card-sub">by {{featured.artist}}</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="grid-2">
+    <view class="card-sm" wx:for="{{rest}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <image class="card-sm-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="card-sm-body">
+        <text class="card-sm-title">{{item.title}}</text>
+        <view class="card-sm-row">
+          <text class="card-sub">{{item.artist}}</text>
+          <text class="card-sm-like">♥ {{item.likes}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="pd-tabbar">
+  <text class="pd-tabbar__item pd-tabbar__item--active">发现</text>
+  <text class="pd-tabbar__item" bindtap="goEditor">创作</text>
+  <text class="pd-tabbar__item" bindtap="goProfile">我的</text>
+</view>

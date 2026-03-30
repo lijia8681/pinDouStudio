@@ -1,0 +1,57 @@
+<view class="page pd-safe-bottom">
+  <view class="stats">
+    <text class="stats-label">当前进度</text>
+    <view class="stats-row">
+      <text class="stats-num">{{beadCount}}</text>
+      <text class="stats-total">/ 1024 颗</text>
+    </view>
+    <view class="bar-bg">
+      <view class="bar-fill" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <view class="tools">
+    <button class="tool-btn tool-btn--primary" size="mini">笔</button>
+    <button class="tool-btn" size="mini">撤</button>
+    <button class="tool-btn" size="mini" bindtap="clearGrid">清</button>
+  </view>
+
+  <view class="board-wrap">
+    <view class="board">
+      <view
+        class="cell"
+        wx:for="{{grid}}"
+        wx:for-item="cell"
+        wx:for-index="idx"
+        wx:key="idx"
+        data-i="{{idx}}"
+        bindtap="onCellTap"
+        style="background-color: {{cell || '#f0f0f0'}}"
+      ></view>
+    </view>
+    <text class="hint">点击格子填色（当前：{{selectedName}}）</text>
+  </view>
+
+  <scroll-view class="palette" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      class="swatch {{selectedHex === item.hex ? 'swatch--on' : ''}}"
+      wx:for="{{colors}}"
+      wx:key="id"
+      style="background-color: {{item.hex}}; {{item.hex === '#ffffff' ? 'border: 2rpx solid #abadaf;' : ''}}"
+      data-hex="{{item.hex}}"
+      data-name="{{item.name}}"
+      bindtap="selectColor"
+    ></view>
+  </scroll-view>
+
+  <view class="actions">
+    <button class="btn-secondary" bindtap="saveDraft">保存草稿</button>
+    <button class="btn-primary" bindtap="finishWork">完成创作</button>
+  </view>
+</view>
+
+<view class="pd-tabbar">
+  <text class="pd-tabbar__item" bindtap="goDiscover">发现</text>
+  <text class="pd-tabbar__item pd-tabbar__item--active">创作</text>
+  <text class="pd-tabbar__item" bindtap="goProfile">我的</text>
+</view>

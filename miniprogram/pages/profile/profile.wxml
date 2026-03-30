@@ -1,0 +1,58 @@
+<scroll-view class="page pd-safe-bottom" scroll-y>
+  <view class="header">
+    <image class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+    <view class="level">★ LEVEL {{user.level}}</view>
+    <text class="role">Digital Craftsman</text>
+    <text class="name">{{user.name}}</text>
+    <text class="bio">{{user.bio}}</text>
+    <view class="stats-row">
+      <view class="stat">
+        <text class="stat-num">{{user.creations}}</text>
+        <text class="stat-label">作品</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{user.followers}}</text>
+        <text class="stat-label">粉丝</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{user.favorites}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+    </view>
+    <button class="edit-btn" size="mini">编辑资料</button>
+  </view>
+
+  <view class="tabs">
+    <view
+      class="tab {{activeTab === 'creations' ? 'tab--on' : ''}}"
+      data-tab="creations"
+      bindtap="setTab"
+    >作品</view>
+    <view
+      class="tab {{activeTab === 'favorites' ? 'tab--on' : ''}}"
+      data-tab="favorites"
+      bindtap="setTab"
+    >收藏</view>
+    <view
+      class="tab {{activeTab === 'drafts' ? 'tab--on' : ''}}"
+      data-tab="drafts"
+      bindtap="setTab"
+    >草稿</view>
+  </view>
+
+  <view class="grid" wx:if="{{activeTab === 'creations'}}">
+    <view class="grid-item" wx:for="{{artworks}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <image class="grid-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <text class="grid-title">{{item.title}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <text>演示数据仅「作品」Tab 有内容</text>
+  </view>
+</scroll-view>
+
+<view class="pd-tabbar">
+  <text class="pd-tabbar__item" bindtap="goDiscover">发现</text>
+  <text class="pd-tabbar__item" bindtap="goEditor">创作</text>
+  <text class="pd-tabbar__item pd-tabbar__item--active">我的</text>
+</view>
